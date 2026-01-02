@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventMinds - AI-Powered Event Planner & Vendor Concierge</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>EventMinds</span>
+                <span class="badge-ai">AI-Powered</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#features">AI Features</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-pattern"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="greeting-card">
+                    <div class="card-content">
+                        <div class="card-header">
+                            <h1 class="hero-title">Welcome to EventMinds</h1>
+                            <div class="card-badge">
+                                <i class="fas fa-sparkles"></i>
+                                <span>AI-Powered Event Planning</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <p class="hero-subtitle">AI-Powered Event Planner & Vendor Concierge</p>
+                            <p class="hero-description">
+                                Organize events effortlessly with AI that finds the perfect vendors, analyzes contracts, 
+                                generates schedules, creates moodboards, and optimizes your budget—all in one intelligent workspace.
+                            </p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="scrollToSection('features')">
+                                <i class="fas fa-rocket"></i> Get Started
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="interactive-element floating-card card-1" onclick="showFeature('vendor-search')">
+                    <i class="fas fa-search"></i>
+                    <span>Vibe-Match Search</span>
+                </div>
+                <div class="interactive-element floating-card card-2" onclick="showFeature('contract-analysis')">
+                    <i class="fas fa-file-contract"></i>
+                    <span>Contract Analysis</span>
+                </div>
+                <div class="interactive-element floating-card card-3" onclick="showFeature('schedule-generator')">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Smart Scheduling</span>
+                </div>
+                <div class="interactive-element floating-card card-4" onclick="showFeature('moodboard')">
+                    <i class="fas fa-palette"></i>
+                    <span>Moodboard Creator</span>
+                </div>
+                <div class="interactive-element floating-card card-5" onclick="showFeature('budget')">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Budget Allocator</span>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- AI Features Overview -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>5 Powerful AI Features</h2>
+                <p>Everything you need to plan the perfect event, powered by AI</p>
+            </div>
+            
+            <div class="features-container">
+                <div class="features-grid-small">
+                    <div class="feature-card-small" data-feature="vendor-search">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>"Vibe-Match" Vendor Search</h3>
+                    </div>
+            
+                    <div class="feature-card-small" data-feature="contract-analysis">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Contract "Gotcha" Detector</h3>
+                    </div>
+            
+                    <div class="feature-card-small" data-feature="schedule-generator">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>"Run of Show" Generator</h3>
+                    </div>
+            
+                    <div class="feature-card-small" data-feature="moodboard">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Theme & Moodboard Creator</h3>
+                    </div>
+            
+                    <div class="feature-card-small" data-feature="budget">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3>Smart Budget Allocator</h3>
+                    </div>
+                </div>
+                            
+                <!-- Expanded feature details will appear here when clicked -->
+                <div class="feature-details-container">
+                    <div class="feature-detail" id="vendor-search-detail">
+                        <p>Input natural language queries like "I need a caterer who specializes in spicy street food and has a rustic stall setup." The system uses Pinecone to search through vendor portfolios and reviews, retrieving matches based on style and specialty, not just keyword tags.</p>
+                        <div class="feature-tech">
+                            <span class="tech-badge">Pinecone</span>
+                            <span class="tech-badge">Vector Embeddings</span>
+                            <span class="tech-badge">Semantic Search</span>
+                        </div>
+                    </div>
+                                
+                    <div class="feature-detail" id="contract-analysis-detail">
+                        <p>Upload a PDF contract from a DJ or Venue. The AI analyzes the document against a "Standard Fair Practice" knowledge base and highlights risky clauses like "Warning: Clause 4.2 allows the DJ to cancel within 24 hours without a refund."</p>
+                        <div class="feature-tech">
+                            <span class="tech-badge">RAG</span>
+                            <span class="tech-badge">Gemini AI</span>
+                            <span class="tech-badge">PDF Analysis</span>
+                        </div>
+                    </div>
+                                
+                    <div class="feature-detail" id="schedule-generator-detail">
+                        <p>Input Event Type (e.g., "Hackathon"), Duration (24 Hours), and Key Activities (Opening Ceremony, Lunch, Coding, Judging). Gemini generates a detailed, time-stamped schedule ensuring logical flow (e.g., "Lunch should be at 1 PM," "Buffer time added for Judging").</p>
+                        <div class="feature-tech">
+                            <span class="tech-badge">Gemini AI</span>
+                            <span class="tech-badge">Time Logic</span>
+                            <span class="tech-badge">Schedule Builder</span>
+                        </div>
+                    </div>
+                                
+                    <div class="feature-detail" id="moodboard-detail">
+                        <p>Input: "Cyberpunk theme with neon lights." The AI generates a detailed Visual Description Prompt that can be used with image generation APIs. It also suggests a color palette with Hex codes for decoration visualization.</p>
+                        <div class="feature-tech">
+                            <span class="tech-badge">Gemini AI</span>
+                            <span class="tech-badge">Visual Design</span>
+                            <span class="tech-badge">Color Palette</span>
+                        </div>
+                    </div>
+                                
+                    <div class="feature-detail" id="budget-detail">
+                        <p>Input: Total Budget (e.g., ₹5,00,000) and Priorities (e.g., "Food is high priority, Decor is low). The AI suggests a split: "Allocate ₹2L for Catering, ₹50k for Sound, etc." based on industry standard ratios stored in the database.</p>
+                        <div class="feature-tech">
+                            <span class="tech-badge">Gemini AI</span>
+                            <span class="tech-badge">Industry Ratios</span>
+                            <span class="tech-badge">Budget Analytics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="dashboard-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Event Management Dashboard</h2>
+                <p>Your centralized workspace for event planning</p>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <button class="action-btn" onclick="showFeature('vendor-search')">
+                    <i class="fas fa-search"></i>
+                    <span>Find Vendors</span>
+                </button>
+                <button class="action-btn" onclick="showFeature('contract-analysis')">
+                    <i class="fas fa-file-upload"></i>
+                    <span>Analyze Contract</span>
+                </button>
+                <button class="action-btn" onclick="showFeature('schedule-generator')">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Generate Schedule</span>
+                </button>
+                <button class="action-btn" onclick="showFeature('moodboard')">
+                    <i class="fas fa-palette"></i>
+                    <span>Create Moodboard</span>
+                </button>
+                <button class="action-btn" onclick="showFeature('budget')">
+                    <i class="fas fa-calculator"></i>
+                    <span>Plan Budget</span>
+                </button>
+            </div>
+
+            <!-- Feature Panels -->
+            <div class="dashboard-panels">
+                <!-- Vendor Marketplace -->
+                <div class="feature-panel" id="vendor-search-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-search"></i> Vibe-Match Vendor Search</h3>
+                        <p>Describe what you're looking for in natural language</p>
+                    </div>
+                    <div class="panel-content">
+                        <div class="search-box">
+                            <input type="text" id="vendorSearchInput" placeholder='e.g., "I need a caterer who specializes in spicy street food and has a rustic stall setup."'>
+                            <button class="btn btn-primary" onclick="searchVendors()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
+                        <div class="tech-info">
+                            <small><i class="fas fa-info-circle"></i> <strong>Tech:</strong> Uses Pinecone vector database to search through vendor portfolios and reviews. Retrieves matches based on style and specialty, not just keyword tags.</small>
+                        </div>
+                        <div class="vendor-results" id="vendorResults">
+                            <div class="info-message">
+                                <i class="fas fa-lightbulb"></i>
+                                <p>Enter a description above to find vendors that match your vibe and style</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contract Analyzer -->
+                <div class="feature-panel" id="contract-analysis-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-shield-alt"></i> Contract "Gotcha" Detector</h3>
+                        <p>Upload a contract PDF to analyze for risky clauses</p>
+                    </div>
+                    <div class="panel-content">
+                        <div class="upload-area" id="uploadArea">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag & drop a contract PDF here or <label for="contractFile" class="upload-link">browse</label></p>
+                            <input type="file" id="contractFile" accept=".pdf" style="display: none;" onchange="handleContractUpload(event)">
+                            <small>Supported format: PDF (DJ or Venue contracts)</small>
+                        </div>
+                        <div class="tech-info">
+                            <small><i class="fas fa-info-circle"></i> <strong>Tech:</strong> RAG-powered analysis using Gemini AI. Analyzes documents against "Standard Fair Practice" knowledge base stored in Pinecone.</small>
+                        </div>
+                        <div class="contract-analysis" id="contractAnalysis" style="display: none;">
+                            <div class="analysis-header">
+                                <h4>Analysis Results</h4>
+                            </div>
+                            <div class="risk-items" id="riskItems"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Generator -->
+                <div class="feature-panel" id="schedule-generator-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-clock"></i> Run of Show Generator</h3>
+                        <p>Generate a detailed event schedule automatically</p>
+                    </div>
+                    <div class="panel-content">
+                        <form class="schedule-form" id="scheduleForm" onsubmit="generateSchedule(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Event Type</label>
+                                    <select id="eventType" required>
+                                        <option value="">Select event type</option>
+                                        <option value="hackathon">Hackathon</option>
+                                        <option value="wedding">Wedding</option>
+                                        <option value="conference">Conference</option>
+                                        <option value="festival">Festival</option>
+                                        <option value="workshop">Workshop</option>
+                                        <option value="corporate">Corporate Event</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Duration (hours)</label>
+                                    <input type="number" id="eventDuration" min="1" max="72" required placeholder="e.g., 24">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Key Activities (comma-separated)</label>
+                                <input type="text" id="keyActivities" required placeholder="e.g., Opening Ceremony, Lunch, Coding, Judging, Awards">
+                            </div>
+                            <div class="form-group">
+                                <label>Start Date & Time</label>
+                                <input type="datetime-local" id="startDateTime" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-magic"></i> Generate Schedule
+                            </button>
+                        </form>
+                        <div class="schedule-output" id="scheduleOutput" style="display: none;">
+                            <h4>Generated Schedule</h4>
+                            <div class="timeline" id="timeline"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Moodboard Creator -->
+                <div class="feature-panel" id="moodboard-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-palette"></i> Theme & Moodboard Creator</h3>
+                        <p>Describe your theme and get visual design suggestions</p>
+                    </div>
+                    <div class="panel-content">
+                        <div class="moodboard-input">
+                            <input type="text" id="themeInput" placeholder="e.g., 'Cyberpunk theme with neon lights' or 'Rustic wedding with pastel colors'">
+                            <button class="btn btn-primary" onclick="generateMoodboard()">
+                                <i class="fas fa-magic"></i> Generate Moodboard
+                            </button>
+                        </div>
+                        <div class="moodboard-output" id="moodboardOutput" style="display: none;">
+                            <div class="color-palette" id="colorPalette"></div>
+                            <div class="visual-description" id="visualDescription"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Budget Allocator -->
+                <div class="feature-panel" id="budget-panel">
+                    <div class="panel-header">
+                        <h3><i class="fas fa-chart-pie"></i> Smart Budget Allocator</h3>
+                        <p>Get AI-powered budget recommendations</p>
+                    </div>
+                    <div class="panel-content">
+                        <form class="budget-form" id="budgetForm" onsubmit="allocateBudget(event)">
+                            <div class="form-group">
+                                <label>Total Budget (₹)</label>
+                                <input type="number" id="totalBudget" min="1000" step="1000" required placeholder="e.g., 500000">
+                            </div>
+                            <div class="form-group">
+                                <label>Priorities (comma-separated)</label>
+                                <input type="text" id="budgetPriorities" required placeholder="e.g., Food is high priority, Decor is low, Sound is medium">
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-calculator"></i> Allocate Budget
+                            </button>
+                        </form>
+                        <div class="budget-output" id="budgetOutput" style="display: none;">
+                            <div class="budget-chart-container">
+                                <canvas id="budgetChart"></canvas>
+                            </div>
+                            <div class="budget-breakdown" id="budgetBreakdown"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>About EventMinds</h2>
+                <p>Solving real-world event planning challenges with AI</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>The Problem</h3>
+                    <p>
+                        Organizing events—whether it's a college fest, tech hackathon, or wedding—is chaotic. 
+                        Organizers struggle to find vendors that fit their budget and "vibe." Contracts are signed 
+                        without reading fine print, leading to hidden costs. Creating minute-by-minute schedules 
+                        is manual and error-prone.
+                    </p>
+                    
+                    <h3>The Solution</h3>
+                    <p>
+                        EventMinds is an AI-powered event management workspace that centralizes everything. 
+                        Our Pinecone-powered semantic search finds vendors based on abstract descriptions. 
+                        RAG-powered contract analysis flags hidden clauses using Gemini AI. AI generates perfect 
+                        schedules and moodboards. Smart budget allocation optimizes spending based on industry standards.
+                    </p>
+
+                   
+
+                    <h3>Who It's For</h3>
+                    <div class="target-users">
+                        <div class="user-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Student Committees</h4>
+                            <p>Organizing college fests and hackathons</p>
+                        </div>
+                        <div class="user-card">
+                            <i class="fas fa-heart"></i>
+                            <h4>Wedding Planners</h4>
+                            <p>Managing multiple clients efficiently</p>
+                        </div>
+                        <div class="user-card">
+                            <i class="fas fa-briefcase"></i>
+                            <h4>Corporate HR</h4>
+                            <p>Planning office parties and events</p>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 3rem;">Created By</h3>
+                    <div class="creators-grid-centered">
+                        <div class="creator-card">
+                            <i class="fas fa-user"></i>
+                            <span>Amrutha</span>
+                        </div>
+                        <div class="creator-card">
+                            <i class="fas fa-user"></i>
+                            <span>Pujitha</span>
+                        </div>
+                        <div class="creator-card">
+                            <i class="fas fa-user"></i>
+                            <span>Navya</span>
+                        </div>
+                        <div class="creator-card">
+                            <i class="fas fa-user"></i>
+                            <span>Pavani</span>
+                        </div>
+                        <div class="creator-card">
+                            <i class="fas fa-user"></i>
+                            <span>Manasa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-brain"></i> EventMinds</h3>
+                    <p>AI-Powered Event Planner & Vendor Concierge</p>
+                    <div class="quote-container">
+                        <blockquote class="footer-quote">
+                            "The best events are planned with intelligence, executed with precision, and remembered with joy."
+                        </blockquote>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>AI Features</h4>
+                    <ul>
+                        <li><a href="#dashboard" onclick="showFeature('vendor-search')">Vendor Search</a></li>
+                        <li><a href="#dashboard" onclick="showFeature('contract-analysis')">Contract Analysis</a></li>
+                        <li><a href="#dashboard" onclick="showFeature('schedule-generator')">Schedule Generator</a></li>
+                        <li><a href="#dashboard" onclick="showFeature('moodboard')">Moodboard Creator</a></li>
+                        <li><a href="#dashboard" onclick="showFeature('budget')">Budget Allocator</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EventMinds. Built with AI for smarter event planning.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
